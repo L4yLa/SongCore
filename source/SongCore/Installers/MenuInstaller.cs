@@ -31,6 +31,7 @@ namespace SongCore.Installers
             Container.BindInterfacesTo<LoadingHooks>().AsSingle();
             Container.BindInterfacesTo<LevelListTableCellDataHook>().AsSingle();
             Container.BindInterfacesTo<EscapeURLHook>().AsSingle();
+            Container.BindInterfacesTo<CoverSpriteLoadingHook>().AsSingle();
             Container.BindInterfacesTo<ComputeMaxMultipliedScoreSafelyHook>().AsSingle();
         }
     }

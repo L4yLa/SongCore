@@ -1,23 +1,23 @@
 ﻿using System;
 using System.Linq;
 using MonoMod.RuntimeDetour;
-using Zenject;
 
 namespace SongCore.Hooks
 {
     // TODO: Remove missing characteristic. Might end up in wiped save data.
-    internal class CustomCharacteristicsHook : IInitializable, IDisposable
+    /// <summary>
+    /// Adds the custom characteristics to the game's lookup.
+    /// Not bound with Zenject: the player data is parsed while the app container is being installed, and the stats of
+    /// every characteristic that is unknown at that point are discarded.
+    /// The instance must be kept alive for the whole session, since a collected <see cref="Hook"/> undoes itself.
+    /// </summary>
+    internal sealed class CustomCharacteristicsHook
     {
-        private Hook _getBeatmapCharacteristicBySerializedNameHook = null!;
+        private readonly Hook _getBeatmapCharacteristicBySerializedNameHook;
 
-        public void Initialize()
+        public CustomCharacteristicsHook()
         {
             _getBeatmapCharacteristicBySerializedNameHook = new Hook(typeof(BeatmapCharacteristicCollection).GetMethod(nameof(BeatmapCharacteristicCollection.GetBeatmapCharacteristicBySerializedName))!, GetCustomCharacteristic, true);
-        }
-
-        public void Dispose()
-        {
-            _getBeatmapCharacteristicBySerializedNameHook.Dispose();
         }
 
         private BeatmapCharacteristicSO? GetCustomCharacteristic(Func<BeatmapCharacteristicCollection, string, BeatmapCharacteristicSO> original, BeatmapCharacteristicCollection instance, string serializedName)

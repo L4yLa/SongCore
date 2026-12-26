@@ -116,6 +116,9 @@ namespace SongCore.Hooks
             {
                 var cell = (TextSegmentedControlCell)instance._difficultySegmentedControl.cells[i];
 
+                // The game resets this every time a cell is reused, unlike the properties below.
+                cell._text.overflowMode = TextOverflowModes.Ellipsis;
+
                 if (cell._text.alignment == TextAlignmentOptions.Midline)
                 {
                     continue;
@@ -127,7 +130,6 @@ namespace SongCore.Hooks
                 cell._text.alignment = TextAlignmentOptions.Midline;
                 cell._text.m_textAlignment = TextAlignmentOptions.Converted; // needed to stop Awake() from resetting alignment
                 cell._text.rectTransform.sizeDelta = new Vector2(0f, 1.2f);
-                cell._text.overflowMode = TextOverflowModes.Ellipsis;
             }
         }
 

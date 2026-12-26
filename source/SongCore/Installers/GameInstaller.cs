@@ -9,6 +9,7 @@ namespace SongCore.Installers
         {
             Container.BindInterfacesTo<SongDataGameHooks>().AsSingle();
             Container.BindInterfacesTo<DisableSubmissionHooks>().AsSingle();
+            Container.BindInterfacesTo<AudioTimeSyncControllerPrecisionHook>().AsSingle();
             Container.BindInterfacesTo<ConfigWatchersToggle>().AsSingle();
         }
     }
